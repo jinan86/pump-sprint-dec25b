@@ -19,6 +19,25 @@ coins lag a pace of 36 over the window, the bot opens tiny 0.03 SOL probe
 round trips on liquid curves (real reserves at least 8 SOL) and sells them
 as soon as the buy lands, until it is back on pace.
 
+Why no fixed take-profit: on a bonding curve the payoff is heavily
+right-skewed -- most proven waves still fade, and the few that keep
+running do so by multiples, not by a tidy percentage. A fixed target
+would systematically sell exactly those rare runners early while leaving
+the full -15% stop-loss on every loser, inverting the asymmetry the
+entry filter is trying to buy. The trailing stop instead lets a winner
+prove how far it wants to go and only exits once it has given back 30%
+from its best close value, so upside stays uncapped while a reversal is
+still caught mechanically; the 700-slot limit then frees the slot (and
+the exposure budget) from waves that merely stall.
+
+Probe pacing is guardrail insurance, not a profit strategy: probes are
+deliberately tiny (0.03 SOL), restricted to liquid curves, sold the
+moment the buy lands, and only opened when distinct bought coins fall
+behind the 36-coin pace, so their fee drag stays negligible and they
+never compete with wave entries for size -- they exist solely to keep
+the round-trip count safely above the 20-coin minimum even in a window
+where few waves qualify.
+
 Deterministic by construction: standard library only, no clock, no
 randomness, no network; iteration over held/probe mints is sorted and the
 tape is fed only by the batch stream.
